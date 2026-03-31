@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Character Sheet | Premium Editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="sheet.css">
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+    <div id="app" class="glass-container">
+        <!-- Header: Character Identity -->
+        <header class="sheet-header">
+            <div class="identity-grid">
+                <div class="input-group large">
+                    <input type="text" id="char-name" placeholder="Character Name" class="ghost-input name-input">
+                    <label for="char-name">Character Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="char-class" placeholder="Class & Level" class="ghost-input">
+                    <label for="char-class">Class & Level</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="char-race" placeholder="Race" class="ghost-input">
+                    <label for="char-race">Race</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="char-alignment" placeholder="Alignment" class="ghost-input">
+                    <label for="char-alignment">Alignment</label>
+                </div>
+                <div class="input-group">
+                    <input type="number" id="char-xp" placeholder="0" class="ghost-input">
+                    <label for="char-xp">Experience Points</label>
+                </div>
+            </div>
+        </header>
+
+        <main class="sheet-body">
+            <!-- Sidebar: Attributes -->
+            <aside class="attributes-sidebar">
+                <div class="attr-card" data-attr="str">
+                    <div class="attr-header">
+                        <span class="attr-label">Strength</span>
+                        <span class="lock-toggle" data-override="strMod">🔓</span>
+                    </div>
+                    <input type="text" class="attr-mod-input" id="str-mod" value="+0" readonly>
+                    <div class="attr-score-box">
+                        <div class="attr-score-circle">
+                            <input type="number" id="str-score" value="" min="1" max="30">
+                        </div>
+                    </div>
+                </div>
+                <div class="attr-card" data-attr="dex">
+                    <div class="attr-header">
+                        <span class="attr-label">Dexterity</span>
+                        <span class="lock-toggle" data-override="dexMod">🔓</span>
+                    </div>
+                    <input type="text" class="attr-mod-input" id="dex-mod" value="+0" readonly>
+                    <div class="attr-score-box">
+                        <div class="attr-score-circle">
+                            <input type="number" id="dex-score" value="" min="1" max="30">
+                        </div>
+                    </div>
+                </div>
+                <div class="attr-card" data-attr="con">
+                    <div class="attr-header">
+                        <span class="attr-label">Constitution</span>
+                        <span class="lock-toggle" data-override="conMod">🔓</span>
+                    </div>
+                    <input type="text" class="attr-mod-input" id="con-mod" value="+0" readonly>
+                    <div class="attr-score-box">
+                        <div class="attr-score-circle">
+                            <input type="number" id="con-score" value="" min="1" max="30">
+                        </div>
+                    </div>
+                </div>
+                <div class="attr-card" data-attr="int">
+                    <div class="attr-header">
+                        <span class="attr-label">Intelligence</span>
+                        <span class="lock-toggle" data-override="intMod">🔓</span>
+                    </div>
+                    <input type="text" class="attr-mod-input" id="int-mod" value="+0" readonly>
+                    <div class="attr-score-box">
+                        <div class="attr-score-circle">
+                            <input type="number" id="int-score" value="" min="1" max="30">
+                        </div>
+                    </div>
+                </div>
+                <div class="attr-card" data-attr="wis">
+                    <div class="attr-header">
+                        <span class="attr-label">Wisdom</span>
+                        <span class="lock-toggle" data-override="wisMod">🔓</span>
+                    </div>
+                    <input type="text" class="attr-mod-input" id="wis-mod" value="+0" readonly>
+                    <div class="attr-score-box">
+                        <div class="attr-score-circle">
+                            <input type="number" id="wis-score" value="" min="1" max="30">
+                        </div>
+                    </div>
+                </div>
+                <div class="attr-card" data-attr="cha">
+                    <div class="attr-header">
+                        <span class="attr-label">Charisma</span>
+                        <span class="lock-toggle" data-override="chaMod">🔓</span>
+                        My-Own-VT
+                    </div>
+                    <input type="text" class="attr-mod-input" id="cha-mod" value="+0" readonly>
+                    <div class="attr-score-box">
+                        <div class="attr-score-circle">
+                            <input type="number" id="cha-score" value="" min="1" max="30">
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center Column: Combat & Main Content -->
+            <section class="main-content">
+                <div class="combat-grid">
+                    <div class="combat-card ac-box">
+                        <div class="attr-header">
+                            <label>Armor Class</label>
+                            <span class="lock-toggle" data-override="ac">🔓</span>
+                        </div>
+                        <input type="text" id="armor-class" value="10" readonly>
+                    </div>
+                    <div class="combat-card initiative-box">
+                        <div class="attr-header">
+                            <label>Initiative</label>
+                            <span class="lock-toggle" data-override="initiative">🔓</span>
+                        </div>
+                        <input type="text" id="initiative" value="+0" readonly>
+                    </div>
+                    <div class="combat-card inspiration-box">
+                        <div class="inspiration-toggle" id="inspiration-toggle">
+                            <span class="inspiration-star">✨</span>
+                        </div>
+                        <label>Inspiration</label>
+                    </div>
+                    <div class="combat-card speed-box">
+                        <input type="text" id="speed" value="30ft">
+                        <label>Speed</label>
+                    </div>
+                    <div class="combat-card death-saves-box">
+                        <div class="death-saves">
+                            <div class="save-row">
+                                <span class="save-label">Pass</span>
+                                <div class="save-bubbles" data-type="success">
+                                    <div class="bubble"></div>
+                                    <div class="bubble"></div>
+                                    <div class="bubble"></div>
+                                </div>
+                            </div>
+                            <div class="save-row">
+                                <span class="save-label">Fail</span>
+                                <div class="save-bubbles" data-type="failure">
+                                    <div class="bubble"></div>
+                                    <div class="bubble"></div>
+                                    <div class="bubble"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <label>Death Saves</label>
+                    </div>
+                    <div class="combat-card hp-box">
+                        <div class="hp-controls">
+                            <input type="number" id="hp-current" value="">
+                            <span class="sep">/</span>
+                            <input type="number" id="hp-max" value="">
+                        </div>
+                        <label>Hit Points</label>
+                    </div>
+                </div>
+
+                <div class="tabs-container">
+                    <nav class="sheet-tabs">
+                        <button class="tab-btn active" data-tab="skills">Skills</button>
+                        <button class="tab-btn" data-tab="actions">Actions</button>
+                        <button class="tab-btn" data-tab="spells">Spells</button>
+                        <button class="tab-btn" data-tab="inventory">Inventory</button>
+                        <button class="tab-btn" data-tab="features">Features</button>
+                    </nav>
+                    <div class="tab-content active" id="tab-skills">
+                        <div class="proficiency-bonus">
+                            <span>Proficiency Bonus: </span>
+                            <input type="text" id="prof-bonus" value="+2">
+                        </div>
+                        <div class="skills-saves-grid">
+                            <div class="saves-section">
+                                <h3>Saving Throws</h3>
+                                <ul id="saves-list" class="skills-list scrollable-list">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+                            <div class="skills-section">
+                                <h3>Skills</h3>
+                                <ul id="skills-list" class="skills-list scrollable-list">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="tab-actions">
+                        <div class="tab-header">
+                            <h3>Actions & Attacks</h3>
+                            <button id="add-action" class="add-btn">+ Add Action</button>
+                        </div>
+                        <div id="actions-list" class="actions-list scrollable-list"></div>
+                    </div>
+                    <div class="tab-content" id="tab-spells">
+                        <div class="spell-slots-grid" id="spell-slots-container">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div class="tab-header">
+                            <h3>Spellbook</h3>
+                            <button id="add-spell" class="add-btn">+ Add Spell</button>
+                        </div>
+                        <div id="spells-list" class="spells-list scrollable-list"></div>
+                    </div>
+                    <div class="tab-content" id="tab-inventory">
+                        <div class="tab-header">
+                            <h3>Inventory</h3>
+                            <button id="add-item" class="add-btn">+ Add Item</button>
+                        </div>
+                        <div id="inventory-list" class="inventory-list scrollable-list"></div>
+                        <div class="inventory-footer">
+                            <span>Total Weight: <span id="total-weight">0</span> lbs</span>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="tab-features">
+                        <div class="tab-header">
+                            <h3>Features & Traits</h3>
+                            <button id="add-feature" class="add-btn">+ Add Feature</button>
+                        </div>
+                        <div id="features-list" class="features-list scrollable-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sidebar: Roll Log -->
+            <aside class="roll-log-sidebar">
+                <div class="rest-actions">
+                    <button id="btn-short-rest" class="rest-btn short">Short Rest</button>
+                    <button id="btn-long-rest" class="rest-btn long">Long Rest</button>
+                </div>
+                <h3>Roll Log</h3>
+                <div id="roll-log" class="roll-log-entries">
+                    <div class="log-entry">Welcome to your character sheet.</div>
+                </div>
+                <div class="dice-quick-bar">
+                    <button class="dice-btn" data-dice="20">d20</button>
+                    <button class="dice-btn" data-dice="12">d12</button>
+                    <button class="dice-btn" data-dice="10">d10</button>
+                    <button class="dice-btn" data-dice="8">d8</button>
+                    <button class="dice-btn" data-dice="6">d6</button>
+                    <button class="dice-btn" data-dice="4">d4</button>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Modals / Overlays -->
+    <div id="status-bar" class="status-bar">Syncing...</div>
+
+    <script src="sheet.js"></script>
+</body>
+
+</html>
