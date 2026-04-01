@@ -1,12 +1,12 @@
 // --- Firebase Configuration (Reused from backend.js) ---
 const firebaseConfig = {
-    apiKey: "AIzaSyBnk_-1aFd4F1i5Oa2FAWCmnHAqx6qYWh8",
-    authDomain: "vtt-planer.firebaseapp.com",
-    projectId: "vtt-planer",
-    storageBucket: "vtt-planer.firebasestorage.app",
-    messagingSenderId: "90714371611",
-    appId: "1:90714371611:web:fe8fcfd1a739df7ad46abe",
-    measurementId: "G-76G6W4XHVS"
+    apiKey: "AIzaSyChhrf7-LILfrjogPnIWBwot4ft_8IZbvo",
+    authDomain: "nexus-engine-dnd.firebaseapp.com",
+    projectId: "nexus-engine-dnd",
+    storageBucket: "nexus-engine-dnd.firebasestorage.app",
+    messagingSenderId: "208783499458",
+    appId: "1:208783499458:web:940b7753d03d1133111b5b",
+    measurementId: "G-CNKGD626E9"
 };
 
 // Initialize Firebase
