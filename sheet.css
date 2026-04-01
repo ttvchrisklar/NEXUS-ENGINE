@@ -746,3 +746,86 @@ input[type=number] {
     -moz-appearance: textfield;
     appearance: none;
 }
+
+/* Media Queries for Responsiveness */
+@media screen and (max-width: 1024px) {
+    body {
+        align-items: flex-start;
+        padding: 10px;
+        overflow-y: auto;
+    }
+
+    .glass-container {
+        height: auto;
+        min-height: calc(100vh - 20px);
+        overflow: visible;
+        padding: 15px;
+    }
+
+    .sheet-body {
+        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .attributes-sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+    }
+
+    .attr-card {
+        width: 100px;
+        flex-shrink: 0;
+    }
+
+    .roll-log-sidebar {
+        order: 10; /* Move to bottom on mobile */
+        max-height: 500px;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .identity-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .input-group.large {
+        grid-column: span 2;
+    }
+
+    .combat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skills-saves-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .sheet-tabs {
+        display: flex;
+        overflow-x: auto;
+        gap: 10px;
+        padding-bottom: 15px;
+        -webkit-overflow-scrolling: touch;
+        border-bottom: 1px solid var(--glass-border);
+        margin-bottom: 15px;
+    }
+    
+    .tab-btn {
+        flex: 0 0 auto;
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+}
+
